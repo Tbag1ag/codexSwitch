@@ -1,0 +1,16 @@
+codexSwitch 1.0.0  |  macOS 14+  |  Apple Silicon 与 Intel
+
+1. 退出旧版 codexSwitch，将 codexSwitch.app 拖到 Applications 文件夹，推出磁盘映像。
+2. 请先安装 Codex 桌面客户端和 CodexBar。打开 CodexBar 的设置，选择
+   Providers → Codex → Add Account，登录需要使用的账号。
+   CodexBar 下载地址 https://github.com/steipete/CodexBar/releases/latest
+3. 从“应用程序”打开 codexSwitch。点菜单栏百分比查看用量、切换账号。
+   切号会重新打开 Codex。请先保存工作，点击后 5 秒内可撤销。
+
+本版未经 Apple Developer ID 签名和公证。若 macOS 无法验证开发者，
+请先核对下载来源和发布页 SHA-256。确认信任后，可按 Apple 指引在
+“系统设置 → 隐私与安全性”中单独允许此应用。请勿关闭系统安全功能。
+若提示已损坏或含有恶意软件，请停止安装。
+
+分区同步为可选试验功能，默认关闭。需要 agent-desktop 和辅助功能权限。
+安装说明及限制 https://github.com/Tbag1ag/codexSwitch

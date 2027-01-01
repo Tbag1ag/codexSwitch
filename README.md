@@ -1,6 +1,6 @@
 # codexSwitch
 
-[下载 v0.1.0 预览版源码和安装脚本](https://github.com/Tbag1ag/codexSwitch/releases/download/v0.1.0/codexSwitch-v0.1.0-source.zip) · [版本说明](https://github.com/Tbag1ag/codexSwitch/releases/tag/v0.1.0) · [MIT 许可证](LICENSE)
+**[下载 codexSwitch 1.0.0 通用版 DMG](https://github.com/Tbag1ag/codexSwitch/releases/download/v1.0.0/codexSwitch-1.0.0-universal.dmg)**　·　[版本说明与校验值](https://github.com/Tbag1ag/codexSwitch/releases/tag/v1.0.0)　·　[MIT 许可证](LICENSE)
 
 在 Mac 菜单栏看 Codex 用量，在已登录的账号之间切换。点双向箭头，就能在「已用」和「剩余」之间切换。点「切换」后有 5 秒可以撤销。
 
@@ -9,19 +9,17 @@
 
 这是独立的社区工具，使用 [CodexBar](https://github.com/steipete/CodexBar) 的命令行组件。项目与 OpenAI 和 CodexBar 上游没有隶属关系。截图使用虚构账号。
 
-## 安装预览版
+## 安装正式版
 
-适合已安装 Codex 桌面客户端的 Mac。编译目标为 macOS 14 及以上，本机验证环境为 Apple Silicon、macOS 27.2。未完成 Intel 和早期系统实机测试。
+**macOS 14 及以上 · Apple Silicon 和 Intel 通用包 · 无需编译**
 
-1. 安装 [CodexBar](https://github.com/steipete/CodexBar/releases)，放进「应用程序」。在设置里找到 Providers → Codex → Add Account，按官方流程登录，确认至少两个账号可用。可以退出上游的菜单栏应用，请保留它的应用包供工具调用。已验证的上游版本为 0.88.3。
-2. 打开「终端」，执行 `xcode-select --install`。已安装 Apple 命令行工具或 Xcode 可跳过。需要系统 Ruby、Swift、AppKit 和 SwiftUI。
-3. 下载上方源码 ZIP 并解压。在「终端」输入 `cd `（末尾留一个空格），将解压后的 codexSwitch 文件夹拖进终端，按回车。先查看 `install.command` 和 `build.sh`，再运行以下命令。
+1. 下载上方 DMG。退出旧版 codexSwitch，打开磁盘映像，把 **codexSwitch.app** 拖到 **Applications（应用程序）**，再推出磁盘映像。
+2. 确认已安装 Codex 桌面客户端和 [CodexBar](https://github.com/steipete/CodexBar/releases/latest)。在 CodexBar 设置中选择 **Providers → Codex → Add Account**，登录要切换的账号。已配置好账号的用户可跳过这一步。
+3. 从「应用程序」打开 codexSwitch，点击菜单栏的百分比查看用量。可以退出 CodexBar 的图形界面，请保留它的应用包，供 codexSwitch 使用其中的命令行组件。
 
-```bash
-bash install.command
-```
+> **首次打开**　本版使用本地签名，尚未通过 Apple Developer ID 签名和公证。若 macOS 提示无法验证开发者，请先核对来源和 [SHA-256 校验值](https://github.com/Tbag1ag/codexSwitch/releases/download/v1.0.0/SHA256SUMS.txt)。仅在信任此版本时，按照 [Apple 说明](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」中允许打开该应用。若系统提示恶意软件或文件损坏，请停止安装。无需关闭系统安全功能。
 
-脚本在本地编译、签名并安装到 `~/Applications/codexSwitch.app`。安装不需要管理员密码。可从 Finder 拖到程序坞。升级前先退出 codexSwitch。重新编译后，macOS 可能要求重新授权。
+DMG 仅打包 codexSwitch，不含第三方软件。依赖 macOS 自带的 Ruby。已在 Apple Silicon、macOS 27.2 和 CodexBar 0.88.3 环境测试。Intel 与低版本系统尚未实机验证。
 
 ## 使用前请了解
 
@@ -44,11 +42,16 @@ bash install.command
 
 ## 开发与验证
 
+只想用软件的用户下载 DMG 即可。开发者可安装 Apple 命令行工具或 Xcode，在源码根目录运行以下命令。
+
 ```bash
-bash test.sh
-bash build.sh
+bash test.sh             # 回归测试
+bash build.sh            # 构建本机架构的应用
+bash package-dmg.sh      # 在 build/ 下生成通用 DMG
 ```
 
-测试使用模拟账号、临时数据库和界面样本。构建脚本输出临时应用路径。自动化测试不会退出正在运行的 Codex 或切换真实账号。发布预览版验证包括读取真实用量和取消切换，仍需在测试账号上做双向切换验收。
+需要从源码安装时运行 `bash install.command`，默认安装到 `~/Applications`。请避免同时运行两个副本。
+
+自动化测试使用模拟账号、临时数据库和界面样本。实机检查覆盖用量读取、撤销和侧栏核对。真实账号双向切换仍需进一步验证。更多细节见[测试与隐私](SECURITY.md)。
 
 卸载时退出并移除 codexSwitch.app。删除本地分区备份前先确认无需保留。移除工具不会退出 Codex 或删除上游托管的账号。

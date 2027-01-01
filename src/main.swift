@@ -206,7 +206,7 @@ final class MenuController: NSObject, NSApplicationDelegate, ObservableObject {
         found.filter({ $0.active }).count == 1, let a = found.first(where: { $0.active })
       else {
         self.accounts = []
-        self.usageError = "请先安装 CodexBar CLI，在 CodexBar 中添加 Codex 账号并确认当前登录，再点「重新获取」。"
+        self.usageError = "请安装 CodexBar，在设置里选择 Providers → Codex → Add Account 完成登录，再点「重新获取」。"
         self.usage = nil
         self.revision += 1
         self.fetching = false

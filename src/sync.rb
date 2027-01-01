@@ -21,6 +21,10 @@ class SidebarSync
 
   # The caller may only redeem an opaque, single-use ticket from this switch.
   # Backups are never inputs to an automatic sync.
+  def bind_client(pid)
+    @reader.bind_client(pid)
+  end
+
   def capture_source
     @pending = nil
     @reader.prepare

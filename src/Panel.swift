@@ -147,7 +147,12 @@ struct HomePanel: View {
           } else {
             Text(model.usageError ?? "用量暂时不可用").foregroundStyle(.secondary).fixedSize(
               horizontal: false, vertical: true)
-            Button("重新获取") { model.refresh(force: true) }.buttonStyle(.link).disabled(model.busy)
+            HStack(spacing: 16) {
+              Button("重新获取") { model.refresh(force: true) }.buttonStyle(.link).disabled(model.busy)
+              if model.active == nil {
+                Link("下载 CodexBar ↗", destination: URL(string: "https://github.com/steipete/CodexBar/releases/latest")!)
+              }
+            }
           }
         }.frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
       }

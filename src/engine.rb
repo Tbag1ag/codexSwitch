@@ -60,11 +60,16 @@ class Switcher
   end
 
   def display
-    accounts.map do |a|
+    rows = accounts.map do |a|
       user,domain = a['email'].split('@',2)
       label = user[0,2]+'•••'+(user.size>4 ? user[-2,2] : '')+'@'+domain
       {id:a['id'],label:label,active:a['isSystemAccount']}
     end
+    rows.group_by{|r|r[:label].downcase}.each_value do |group|
+      next if group.one?
+      group.sort_by{|r|r[:id]}.each_with_index{|r,i|r[:label]="##{i+1} · #{r[:label]}"}
+    end
+    rows
   end
 
   def pair(list,source,target)
@@ -176,6 +181,7 @@ class Switcher
     if keep
       raise SwitchError, '请先打开 Codex 侧栏，尚未切号' unless process
       sync = sidebar
+      sync.bind_client(process.first)
       ticket = sync.capture_source
       unless pair(accounts,source,target)==before && running==process && client?(path)
         raise SwitchError, '读取分区时账号或窗口发生变化，未切号'
@@ -201,6 +207,7 @@ class Switcher
       begin
         active = running
         raise SidebarSync::Error, '未确认 Codex 窗口' unless active && active.last==path
+        sync.bind_client(active.first)
         sync.apply(ticket) do
           verify_accounts(before)
           running==active

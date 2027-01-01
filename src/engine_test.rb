@@ -143,7 +143,9 @@ end
 
 class WithSync < MockSwitch
   def sidebar;self;end
+  def bind_client(pid);@bound=pid;end
   def capture_source
+    raise unless @bound=='123'
     @events<<:capture
     raise SidebarSync::Error,'未读全' if @fault==:empty
     @ticket=Object.new
@@ -153,7 +155,7 @@ class WithSync < MockSwitch
     @process=['456',path]
   end
   def apply(ticket)
-    raise unless @ticket.equal?(ticket) && yield
+    raise unless @bound=='456' && @ticket.equal?(ticket) && yield
     @events<<:apply
     raise SidebarSync::Error,'无法核对' if @fault==:uncertain
   end
@@ -171,3 +173,24 @@ end
   raise fault.to_s unless result==expected && fake.events==steps
 end
 puts 'PASS optional sync lifecycle and failure boundaries'
+
+window=SidebarCheck.new(nil)
+def window.desktop(cmd,*)
+  return {'permissions'=>{'accessibility'=>{'state'=>'granted'}}} if cmd=='status'
+  [{'visible'=>true,'accessible'=>true,'bounds'=>{'width'=>900},'pid'=>22,'id'=>'w-1'}]
+end
+window.bind_client(11)
+begin
+  window.prepare
+  raise 'wrong process allowed'
+rescue SidebarCheck::Failure
+end
+window.bind_client(22)
+window.prepare
+collision=MockSwitch.new
+def collision.accounts
+  super.zip(%w[ab000ef ab123ef]).map{|a,name|a.merge('email'=>name+'@example.invalid')}
+end
+labels=collision.display.map{|a|a[:label]}
+raise unless labels.uniq.size==2 && !labels.join.match?(/000|123/)
+puts 'PASS Codex process binding and masked account disambiguation'

@@ -39,10 +39,16 @@ class SidebarCheck
     raise Failure, '未安装 agent-desktop，无法实测'
   end
 
+  def bind_client(pid)
+    raise Failure unless pid.to_s.match?(/\A[1-9]\d*\z/)
+    @client_pid = pid.to_s
+    @window = nil
+  end
+
   def prepare
     raise Permission, DENIED unless desktop('status').dig('permissions','accessibility','state') == 'granted'
     windows = desktop('list-windows','--app','ChatGPT').select do |w|
-      w['visible'] && !w['minimized'] && w['accessible'] && w.dig('bounds','width').to_f > 500
+      @client_pid && w['pid'].to_s == @client_pid && w['visible'] && !w['minimized'] && w['accessible'] && w.dig('bounds','width').to_f > 500
     end
     windows = windows.select { |w| w['is_focused'] } if windows.size > 1
     raise Failure, '无法确定唯一的 ChatGPT 主窗口' unless windows.size == 1
